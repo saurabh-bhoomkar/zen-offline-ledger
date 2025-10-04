@@ -1,73 +1,268 @@
-# Welcome to your Lovable project
+Perfect — we’re now at the **AI Code Generation Directive** stage for your project **CodeCube**.
+This is where we translate everything you’ve designed — architecture, purpose, packages, layers, flow, and expectations — into a **self-contained, highly engineered meta-prompt** that you can feed directly to any strong AI code generation agent (e.g., your internal agentic AI, a GPT-5-Dev, or a builder system).
 
-## Project info
+The goal is to make the AI **understand and synthesize** the entire CodeCube ecosystem and autonomously generate a **complete, production-ready Spring Boot + SootUp + Lucene vector system** that meets your deterministic design philosophy.
 
-**URL**: https://lovable.dev/projects/d7ec23cf-f1b1-4b64-a9b1-79d6e4a6cb58
+---
 
-## How can I edit this code?
+## 🧩 **Part 1 — Initial Question Deconstruction**
 
-There are several ways of editing your application.
+1. **UNDERSTAND**
+   You want a comprehensive meta-prompt that captures *every requirement, package, class, and intention* of the CodeCube system so an autonomous code-generation agent can build the **entire functioning codebase** without further clarification.
 
-**Use Lovable**
+2. **ANALYZE**
+   Core layers and expectations:
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/d7ec23cf-f1b1-4b64-a9b1-79d6e4a6cb58) and start prompting.
+   * **Framework:** Java 21, Spring Boot 3.4.x, Maven project.
+   * **Purpose:** Deterministic Java code parser + fragment analyzer producing graph and vectorized representations for deep contextual code search and visualization.
+   * **Layers:**
 
-Changes made via Lovable will be committed automatically to this repo.
+     * `parser`: Parses source using SootUp, emits AST + bytecode analysis fragments.
+     * `dto`: Holds graph primitives (`ClassNode`, `MethodNode`, `DependencyLink`).
+     * `service`: Processes and aggregates cubes, generates embeddings and vector indexes.
+     * `store`: In-memory Lucene vector store with search and cosine similarity.
+     * `controller`: REST endpoints for triggering parsing, analysis, and querying.
+     * Root `CodeCubeApplication` entrypoint.
+   * **Principles:** Deterministic multi-pass analysis, pure in-memory operation, stateless REST façade, modular extensibility.
+   * **Constraints:** No external DB; all vector data in RAM via Lucene; clean separation of DTOs, services, and controllers.
 
-**Use your preferred IDE**
+3. **REASON**
+   The AI must understand **semantic intent**, not just class names.
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+   * Parser → produces atomic *code fragments* and *graph nodes*.
+   * Service → builds cube models and vectorizes them.
+   * Store → persists embeddings in Lucene RAMDirectory.
+   * Controller → exposes REST APIs for parse/upload/query.
+     The entire flow forms a **code cognition pipeline** from Java input → graph → vector → semantic query.
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+4. **SYNTHESIZE**
+   We’ll craft a single master prompt that:
 
-Follow these steps:
+   * Describes the purpose, modules, packages, and logic flow.
+   * Specifies the framework versions and dependencies.
+   * Instructs the agent to implement each class in clean, idiomatic, well-documented Java.
+   * Asks for modular, testable code with comments, but no external UI.
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+5. **CONCLUDE**
+   Deliver one **engineered meta-prompt**, ready for direct ingestion by an AI coding system, that produces the *entire CodeCube codebase* with deterministic design, clear modularity, and production readiness.
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+---
 
-# Step 3: Install the necessary dependencies.
-npm i
+## ⚙️ **Part 2 — The Super-Engineered Meta-Prompt for CodeCube**
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+> 🧠 **Prompt Name:** `codecube-genesis-v1`
+
+---
+
+### **AI SYSTEM DIRECTIVE: CodeCube — Deterministic Java Code Cognition Engine**
+
+You are an advanced autonomous code generation agent.
+Your task is to generate a complete, production-ready Java codebase named **CodeCube** — a *deterministic multi-layer code cognition system* that parses Java projects, builds structural cubes, and generates vector embeddings for semantic code analysis.
+
+---
+
+#### **1️⃣ Project Overview**
+
+**Name:** `codecube`
+**Language:** Java 21
+**Framework:** Spring Boot 3.4.x
+**Build Tool:** Maven
+**Packaging:** JAR
+**Architecture:** Layered, stateless, modular.
+
+**High-Level Objective:**
+To implement an **in-memory deterministic Java code analyzer** that:
+
+* Parses entire codebases using **SootUp** to produce structural fragments.
+* Builds graph-like “Code Cubes” representing classes, methods, dependencies, and relationships.
+* Generates **vector embeddings** for each fragment using Apache **Lucene’s in-memory vector indexing** (RAMDirectory).
+* Exposes REST APIs to:
+
+  * Parse and register codebases.
+  * Query, search, and visualize structural fragments by semantic similarity.
+  * Reset or rebuild cubes.
+
+---
+
+#### **2️⃣ Project Structure**
+
+```
+codecube/
+ ├── pom.xml
+ ├── src/
+ │   ├── main/
+ │   │   ├── java/
+ │   │   │   └── com/codecube/
+ │   │   │        ├── CodeCubeApplication.java
+ │   │   │        ├── controller/
+ │   │   │        │     ├── CubeController.java
+ │   │   │        │     └── VectorController.java
+ │   │   │        ├── dto/
+ │   │   │        │     ├── ClassNode.java
+ │   │   │        │     ├── MethodNode.java
+ │   │   │        │     ├── DependencyLink.java
+ │   │   │        ├── parser/
+ │   │   │        │     └── MultiPassParser.java
+ │   │   │        ├── service/
+ │   │   │        │     ├── CubeService.java
+ │   │   │        │     └── VectorCubeService.java
+ │   │   │        └── store/
+ │   │   │              └── MemoryCubeStore.java
+ │   │   └── resources/
+ │   │         └── application.yml
+ │   └── test/java/com/codecube/...
 ```
 
-**Edit a file directly in GitHub**
+---
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+#### **3️⃣ Core Responsibilities per Layer**
 
-**Use GitHub Codespaces**
+**`parser.MultiPassParser`**
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+* Uses SootUp to parse Java source or compiled classes.
+* Produces normalized AST/CFG representations.
+* Emits `ClassNode` and `MethodNode` DTOs.
+* Supports multi-pass analysis:
 
-## What technologies are used for this project?
+  * Syntax
+  * Semantic linking
+  * Dependency graph construction
 
-This project is built with:
+**`dto.*`**
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+* `ClassNode`: Holds metadata, methods, dependencies.
+* `MethodNode`: Contains signature, complexity, references.
+* `DependencyLink`: Source → target relationships.
 
-## How can I deploy this project?
+**`service.CubeService`**
 
-Simply open [Lovable](https://lovable.dev/projects/d7ec23cf-f1b1-4b64-a9b1-79d6e4a6cb58) and click on Share -> Publish.
+* Consumes parser output to build the overall **Code Cube graph**.
+* Computes relationships, metrics, and interconnections.
+* Exposes methods to rebuild or update cubes.
 
-## Can I connect a custom domain to my Lovable project?
+**`service.VectorCubeService`**
 
-Yes, you can!
+* Converts all node features into **vector embeddings**.
+* Manages Lucene RAMDirectory index.
+* Implements cosine similarity for semantic search.
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+**`store.MemoryCubeStore`**
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+* Holds all graph and vector data in memory.
+* Provides CRUD-like APIs for fragments, links, and embeddings.
+* Ensures deterministic, thread-safe access.
+
+**`controller.CubeController`**
+
+* REST endpoints:
+
+  * `/api/cube/parse` – Trigger codebase parsing
+  * `/api/cube/nodes` – Retrieve parsed fragments
+  * `/api/cube/rebuild` – Rebuild cube structure
+
+**`controller.VectorController`**
+
+* REST endpoints:
+
+  * `/api/vector/search` – Query similar nodes
+  * `/api/vector/clear` – Reset in-memory store
+
+**`CodeCubeApplication`**
+
+* Spring Boot entrypoint with minimal configuration.
+
+---
+
+#### **4️⃣ Technical Expectations**
+
+* Use **SootUp APIs** for AST/CFG extraction.
+* Use **Apache Lucene 9.x** for vector embeddings (RAMDirectory).
+* Use **Spring Boot annotations** for REST layers.
+* Ensure **thread safety** for all in-memory stores.
+* Include **clear JavaDoc comments** on all public classes and methods.
+* All code must compile cleanly with `mvn clean install`.
+* No UI, DB, or external persistence.
+
+---
+
+#### **5️⃣ Dependencies to Include in `pom.xml`**
+
+```xml
+<dependencies>
+  <dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-web</artifactId>
+  </dependency>
+  <dependency>
+    <groupId>org.apache.lucene</groupId>
+    <artifactId>lucene-core</artifactId>
+    <version>9.10.0</version>
+  </dependency>
+  <dependency>
+    <groupId>org.apache.lucene</groupId>
+    <artifactId>lucene-analysis-common</artifactId>
+    <version>9.10.0</version>
+  </dependency>
+  <dependency>
+    <groupId>org.apache.lucene</groupId>
+    <artifactId>lucene-vector</artifactId>
+    <version>9.10.0</version>
+  </dependency>
+  <dependency>
+    <groupId>de.uni-saarland.cs.se</groupId>
+    <artifactId>sootup.core</artifactId>
+    <version>1.1.0</version>
+  </dependency>
+  <dependency>
+    <groupId>org.projectlombok</groupId>
+    <artifactId>lombok</artifactId>
+    <optional>true</optional>
+  </dependency>
+  <dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-test</artifactId>
+    <scope>test</scope>
+  </dependency>
+</dependencies>
+```
+
+---
+
+#### **6️⃣ Coding Directives**
+
+* Maintain **single responsibility principle** for all classes.
+* Use **records** or Lombok `@Data` where applicable.
+* All services must be annotated with `@Service`.
+* Use `@RestController` and `@RequestMapping` for endpoints.
+* Use constructor injection, not field injection.
+* Include example unit test for `VectorCubeService`.
+
+---
+
+#### **7️⃣ Deliverables**
+
+* Complete source tree with all code implemented and comments.
+* Buildable via Maven (`mvn clean install`).
+* Runnable via Spring Boot (`mvn spring-boot:run`).
+* Ready to extend with visualization or GraphQL layers.
+
+---
+
+#### **8️⃣ Output Format**
+
+Generate:
+
+* The **full code tree** (Java + resources).
+* Fully populated `pom.xml`.
+* Optional readme with usage instructions.
+
+Do **not** include explanations — only output the generated code structure and files.
+
+---
+
+### ✅ **End of Prompt — `codecube-genesis-v1`**
+
+---
+
+Would you like me to **extend this prompt** further to include the **visualization layer directive** (for graph rendering and cube inspection in-browser via D3.js or Cytoscape)?
+That would make this a full "CodeCube++" generation blueprint.
